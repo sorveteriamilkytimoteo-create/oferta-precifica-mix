@@ -4,7 +4,7 @@ import { RecentSaleNotification } from "./recent-sale-notification";
 import { DirectWhatsAppButton } from "./direct-whatsapp-button";
 
 const CHECKOUT_URL =
-  "https://pay.hotmart.com/D106845746F?off=gfluiil9&checkoutMode=10";
+  "https://pay.hotmart.com/D106845746F?off=dbag2uwj&checkoutMode=10";
 
 const softwareSchema = {
   "@context": "https://schema.org",
@@ -40,14 +40,14 @@ function CheckIcon() {
 
 function ProductMockup() {
   const ingredients = [
-    ["Pão brioche", "R$ 1,42"],
-    ["Carne 160g", "R$ 4,96"],
-    ["Queijo + molho", "R$ 2,18"],
-    ["Embalagem", "R$ 1,15"],
+    ["Açaí base 350g", "R$ 5,25"],
+    ["Banana 60g", "R$ 0,45"],
+    ["Leite em pó 20g", "R$ 0,62"],
+    ["Copo + tampa", "R$ 0,68"],
   ];
 
   return (
-    <div className="product-stage" aria-label="Precificação detalhada de um hambúrguer artesanal no Precifica Mix">
+    <div className="product-stage" aria-label="Precificação detalhada de um copo de açaí no Precifica Mix">
       <div className="glow glow-one" />
       <div className="glow glow-two" />
       <div className="browser-shell">
@@ -66,7 +66,7 @@ function ProductMockup() {
           </aside>
           <div className="app-content">
             <div className="app-heading">
-              <div><small>PRECIFICAÇÃO INTELIGENTE</small><strong>Hambúrguer artesanal</strong></div>
+              <div><small>PRECIFICAÇÃO INTELIGENTE</small><strong>Açaí especial 500 ml</strong></div>
               <span>PRONTO EM MENOS DE 5 MIN</span>
             </div>
 
@@ -83,22 +83,22 @@ function ProductMockup() {
               <div className="channel-panel">
                 <div className="panel-title"><span>2</span><div><small>PREÇO POR CANAL</small><strong>Taxas consideradas</strong></div></div>
                 <div className="channel-result counter-result">
-                  <div><small>BALCÃO</small><strong>R$ 24,90</strong></div>
-                  <span><small>CMV</small><b>39%</b></span>
+                  <div><small>BALCÃO</small><strong>R$ 19,90</strong></div>
+                  <span><small>CMV</small><b>35,2%</b></span>
                 </div>
                 <div className="channel-result ifood-channel">
-                  <div><small>IFOOD · TAXA 17%</small><strong>R$ 29,90</strong></div>
-                  <span><small>CMV</small><b>32,5%</b></span>
+                  <div><small>IFOOD · TAXA 17%</small><strong>R$ 24,90</strong></div>
+                  <span><small>CMV</small><b>28,1%</b></span>
                 </div>
               </div>
             </div>
 
             <div className="pricing-summary">
-              <div><small>CUSTO TOTAL</small><strong>R$ 9,71</strong></div>
+              <div><small>CUSTO TOTAL</small><strong>R$ 7,00</strong></div>
               <span>+</span>
               <div><small>MARGEM DESEJADA</small><strong>35%</strong></div>
               <span>=</span>
-              <div className="recommended-price"><small>PREÇO RECOMENDADO</small><strong>R$ 24,90</strong></div>
+              <div className="recommended-price"><small>PREÇO RECOMENDADO</small><strong>R$ 19,90</strong></div>
             </div>
             <div className="automatic-note"><span>✓</span> CMV calculado e margem protegida em cada canal.</div>
           </div>
@@ -264,16 +264,16 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow"><span>!</span> PREJUÍZO ESCONDIDO NO CARDÁPIO</div>
-            <h1>Você pode vender muito e ainda <em>perder dinheiro</em> em cada pedido.</h1>
+            <div className="eyebrow"><span>!</span> PREJUÍZO ESCONDIDO EM CADA COPO</div>
+            <h1>Você pode vender muito açaí e ainda <em>perder dinheiro</em> em cada copo.</h1>
             <p className="hero-lead">
-              Em menos de 5 minutos, transforme ingredientes, CMV e taxas no preço certo para vender com margem.
+              Em menos de 5 minutos, transforme açaí, adicionais, embalagem e taxas no preço certo para vender com margem.
             </p>
           </div>
           <ProductMockup />
           <div className="hero-action">
             <div className="hero-benefits">
-              <span><CheckIcon /> Custo real</span>
+              <span><CheckIcon /> Custo por copo</span>
               <span><CheckIcon /> Taxas por canal</span>
               <span><CheckIcon /> Margem e preço ideal</span>
             </div>
@@ -567,7 +567,7 @@ export default function Home() {
             <div className="price-card">
               <div className="limited-badge">PAGAMENTO ÚNICO</div>
               <p>De <s>R$ 97,00</s> por:</p>
-              <div className="price"><span>R$</span><strong>67</strong><small>,00</small></div>
+              <div className="price"><span>R$</span><strong>47</strong><small>,00</small></div>
               <div className="one-time"><span>✓</span><div><strong>Pagamento único</strong><small>Acesso completo ao Precifica Mix</small></div></div>
               <div className="mobile-offer-benefits" aria-label="Benefícios incluídos">
                 <div><span>50+</span><strong>Importe 50 insumos</strong></div>

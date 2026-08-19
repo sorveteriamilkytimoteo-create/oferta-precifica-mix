@@ -165,7 +165,7 @@ function sendPageView() {
   pushDataLayerEvent("view_content", {
     content_name: "Precifica Mix",
     content_category: "Food Service",
-    value: 67,
+    value: 47,
     currency: "BRL",
     meta_event_name: "ViewContent",
     ...tracking,
@@ -183,7 +183,7 @@ function sendPageView() {
     window.fbq?.("track", "ViewContent", {
       content_name: "Precifica Mix",
       content_category: "Food Service",
-      value: 67,
+      value: 47,
       currency: "BRL",
     });
   }
@@ -199,7 +199,7 @@ function trackCheckoutStarted(tracking: TrackingParams) {
   pushDataLayerEvent("checkout_iniciado", {
     produto: "precifica_mix",
     content_name: "Precifica Mix",
-    value: 67,
+    value: 47,
     currency: "BRL",
     meta_event_name: "InitiateCheckout",
     ...tracking,
@@ -208,13 +208,13 @@ function trackCheckoutStarted(tracking: TrackingParams) {
   if ((process.env.NEXT_PUBLIC_TRACKING_MODE || "gtm") === "direct") {
     window.gtag?.("event", "checkout_iniciado", {
       produto: "precifica_mix",
-      value: 67,
+      value: 47,
       currency: "BRL",
       ...tracking,
     });
     window.fbq?.("track", "InitiateCheckout", {
       content_name: "Precifica Mix",
-      value: 67,
+      value: 47,
       currency: "BRL",
     });
   }
@@ -232,7 +232,7 @@ export function trackSalesAgentOpened(
   pushDataLayerEvent("sales_agent_opened", {
     produto: "precifica_mix",
     content_name: "Precifica Mix",
-    value: 67,
+    value: 47,
     currency: "BRL",
     ...tracking,
   });
@@ -240,13 +240,13 @@ export function trackSalesAgentOpened(
   if ((process.env.NEXT_PUBLIC_TRACKING_MODE || "gtm") === "direct") {
     window.gtag?.("event", "sales_agent_opened", {
       produto: "precifica_mix",
-      value: 67,
+      value: 47,
       currency: "BRL",
       ...tracking,
     });
     window.fbq?.("trackCustom", "SalesAgentOpened", {
       content_name: "Precifica Mix",
-      value: 67,
+      value: 47,
       currency: "BRL",
     });
   }
