@@ -40,14 +40,20 @@ function CheckIcon() {
 
 function ProductMockup() {
   const ingredients = [
-    ["Açaí base 350g", "R$ 5,25"],
-    ["Banana 60g", "R$ 0,45"],
-    ["Leite em pó 20g", "R$ 0,62"],
-    ["Copo + tampa", "R$ 0,68"],
+    ["Copo 700 ml", "1 un", "R$ 0,40"],
+    ["Tampa 700 ml", "1 un", "R$ 0,20"],
+    ["Colher Descartável", "1 un", "R$ 0,14"],
+    ["Guardanapo", "3 un", "R$ 0,03"],
+    ["Sacola", "1 un", "R$ 0,05"],
+    ["Creme de Açaí", "563 g", "R$ 7,29"],
+    ["Leite em Pó", "90 g", "R$ 1,44"],
+    ["Creme de Ovomaltine", "100 g", "R$ 3,60"],
+    ["Banana", "50 g", "R$ 0,40"],
+    ["Morango", "50 g", "R$ 2,63"],
   ];
 
   return (
-    <div className="product-stage" aria-label="Precificação detalhada de um copo de açaí no Precifica Mix">
+    <div className="product-stage" aria-label="Ficha técnica real e precificação do Açaí 700 ml no Precifica Mix">
       <div className="glow glow-one" />
       <div className="glow glow-two" />
       <div className="browser-shell">
@@ -59,48 +65,50 @@ function ProductMockup() {
           <aside className="app-sidebar">
             <div className="mini-brand"><b>P</b><span>Precifica<span>Mix</span></span></div>
             {['Visão Geral', 'Insumos', 'Produtos', 'Precificação', 'Estoque'].map((item, index) => (
-              <div className={`menu-item ${index === 0 ? 'active' : ''}`} key={item}>
+              <div className={`menu-item ${index === 3 ? 'active' : ''}`} key={item}>
                 <i aria-hidden="true" />{item}
               </div>
             ))}
           </aside>
           <div className="app-content">
             <div className="app-heading">
-              <div><small>PRECIFICAÇÃO INTELIGENTE</small><strong>Açaí especial 500 ml</strong></div>
-              <span>PRONTO EM MENOS DE 5 MIN</span>
+              <div><small>FICHA TÉCNICA</small><strong>Açaí 700 ml personalizado</strong></div>
+              <span>CUSTO REAL CALCULADO</span>
             </div>
 
             <div className="burger-pricing-grid">
               <div className="ingredient-panel">
-                <div className="panel-title"><span>1</span><div><small>FICHA TÉCNICA</small><strong>Ingredientes e custos</strong></div></div>
+                <div className="panel-title"><span>1</span><div><small>COMPOSIÇÃO DO PRODUTO</small><strong>Ingredientes, complementos e embalagens</strong></div></div>
                 <div className="ingredient-list">
-                  {ingredients.map(([name, price]) => (
-                    <div key={name}><span>{name}</span><b>{price}</b></div>
+                  {ingredients.map(([name, qty, price]) => (
+                    <div key={name}><span>{name}<small style={{display:'block', opacity:.6, fontSize:'9px'}}>{qty}</small></span><b>{price}</b></div>
                   ))}
                 </div>
               </div>
 
               <div className="channel-panel">
-                <div className="panel-title"><span>2</span><div><small>PREÇO POR CANAL</small><strong>Taxas consideradas</strong></div></div>
+                <div className="panel-title"><span>2</span><div><small>RESULTADOS POR CANAL</small><strong>Preço recomendado</strong></div></div>
                 <div className="channel-result counter-result">
-                  <div><small>BALCÃO</small><strong>R$ 19,90</strong></div>
-                  <span><small>CMV</small><b>35,2%</b></span>
+                  <div><small>BALCÃO · LOJA FÍSICA</small><strong>R$ 30,99</strong></div>
+                  <span><small>MARGEM REAL</small><b>40,83%</b></span>
+                  <span><small>CMV</small><b>52,17%</b></span>
                 </div>
                 <div className="channel-result ifood-channel">
-                  <div><small>IFOOD · TAXA 17%</small><strong>R$ 24,90</strong></div>
-                  <span><small>CMV</small><b>28,1%</b></span>
+                  <div><small>IFOOD · DELIVERY APP</small><strong>R$ 39,99</strong></div>
+                  <span><small>MARGEM REAL</small><b>40,38%</b></span>
+                  <span><small>CMV</small><b>40,43%</b></span>
                 </div>
               </div>
             </div>
 
             <div className="pricing-summary">
-              <div><small>CUSTO TOTAL</small><strong>R$ 7,00</strong></div>
-              <span>+</span>
-              <div><small>MARGEM DESEJADA</small><strong>35%</strong></div>
-              <span>=</span>
-              <div className="recommended-price"><small>PREÇO RECOMENDADO</small><strong>R$ 19,90</strong></div>
+              <div><small>CUSTO DA RECEITA</small><strong>R$ 16,17</strong></div>
+              <span>→</span>
+              <div><small>BALCÃO</small><strong>R$ 30,99</strong></div>
+              <span>→</span>
+              <div className="recommended-price"><small>IFOOD / DELIVERY APP</small><strong>R$ 39,99</strong></div>
             </div>
-            <div className="automatic-note"><span>✓</span> CMV calculado e margem protegida em cada canal.</div>
+            <div className="automatic-note"><span>✓</span> + R$ 9,00 no iFood para compensar taxas e comissões.</div>
           </div>
         </div>
       </div>
