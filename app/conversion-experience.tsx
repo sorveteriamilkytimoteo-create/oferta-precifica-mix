@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { TrackedCheckoutLink } from "./tracking";
 
 type DemoScreen = "canais" | "taxa" | "impacto";
 

@@ -282,28 +282,26 @@ export default function Home() {
 
       <section className="hero" data-reveal>
         <div className="container hero-grid">
-          <div className="hero-left">
-            <div className="hero-copy">
-              <div className="eyebrow"><span>!</span> PREJUÍZO ESCONDIDO EM CADA COPO</div>
-              <h1>Você pode vender muito açaí e ainda <em>perder dinheiro</em> em cada copo.</h1>
-              <p className="hero-lead">
-                Descubra o custo real de cada copo e calcule, em poucos minutos, o preço certo para balcão e iFood. O sistema considera ingredientes, embalagens, taxas e margem.
-              </p>
-            </div>
-            <div className="hero-action">
-              <div className="hero-benefits">
-                <span><CheckIcon /> Custo por copo</span>
-                <span><CheckIcon /> Taxas por canal</span>
-                <span><CheckIcon /> Margem e preço ideal</span>
-              </div>
-              <a className="primary-cta" href="#oferta">
-                QUERO SABER SE MEU AÇAÍ DÁ LUCRO <span>→</span>
-                <small>Pagamento único · acesso completo · sem assinatura</small>
-              </a>
-              <p className="microcopy"><span aria-hidden="true">🔒</span> Compra segura pela Hotmart · garantia de 7 dias</p>
-            </div>
+          <div className="hero-copy">
+            <div className="eyebrow"><span>!</span> PREJUÍZO ESCONDIDO EM CADA COPO</div>
+            <h1>Você pode vender muito açaí e ainda <em>perder dinheiro</em> em cada copo.</h1>
+            <p className="hero-lead">
+              Descubra o custo real de cada copo e calcule, em poucos minutos, o preço certo para balcão e iFood. O sistema considera ingredientes, embalagens, taxas e margem.
+            </p>
           </div>
           <ProductMockup />
+          <div className="hero-action">
+            <div className="hero-benefits">
+              <span><CheckIcon /> Custo por copo</span>
+              <span><CheckIcon /> Taxas por canal</span>
+              <span><CheckIcon /> Margem e preço ideal</span>
+            </div>
+            <a className="primary-cta" href="#oferta">
+              QUERO SABER SE MEU AÇAÍ DÁ LUCRO <span>→</span>
+              <small>Pagamento único · acesso completo · sem assinatura</small>
+            </a>
+            <p className="microcopy"><span aria-hidden="true">🔒</span> Compra segura pela Hotmart · garantia de 7 dias</p>
+          </div>
         </div>
       </section>
 
