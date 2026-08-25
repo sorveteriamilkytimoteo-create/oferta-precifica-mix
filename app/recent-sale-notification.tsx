@@ -83,7 +83,7 @@ export function RecentSaleNotification() {
 
   const sale = sales[activeIndex];
   if (!sale) return null;
-  const location = [sale.city, sale.state].filter(Boolean).join(" — ");
+  const location = [sale.city, sale.state].filter(Boolean).join(", ");
 
   return (
     <aside

@@ -162,8 +162,8 @@ export function InteractivePricingDemo() {
             <span className="section-kicker">NADA FICA FORA DA CONTA</span>
             <h3>Todos os insumos da ficha entram no custo do copo.</h3>
             <p>
-              Ingredientes, complementos e embalagens são calculados pela quantidade realmente usada —
-              inclusive os itens baratos que normalmente são esquecidos.
+              Ingredientes, complementos e embalagens são calculados pela quantidade realmente usada.
+              Isso inclui os itens baratos que normalmente são esquecidos.
             </p>
           </div>
           <div className="ingredient-chips">
@@ -239,7 +239,7 @@ export function LossCalculator() {
 export function MobileOfferBar({ checkoutUrl }: { checkoutUrl: string }) {
   return (
     <div className="mobile-offer-bar" aria-label="Oferta do Precifica Mix">
-      <div><small>Pagamento único</small><strong>R$ 47,00</strong></div>
+      <div><small>De R$ 97 por</small><strong>R$ 27,00</strong></div>
       <TrackedCheckoutLink baseUrl={checkoutUrl}>QUERO ACESSAR</TrackedCheckoutLink>
     </div>
   );

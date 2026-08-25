@@ -22,7 +22,7 @@ const softwareSchema = {
     "Ferramenta de precificação, fichas técnicas e controle de estoque para açaíterias.",
   offers: {
     "@type": "Offer",
-    price: "47.00",
+    price: "27.00",
     priceCurrency: "BRL",
     url: CHECKOUT_URL,
   },
@@ -30,7 +30,7 @@ const softwareSchema = {
 
 function Brand() {
   return (
-    <a className="brand" href="#topo" aria-label="Precifica Mix — início">
+    <a className="brand" href="#topo" aria-label="Precifica Mix, início">
       <span className="brand-mark" aria-hidden="true">P</span>
       <span className="brand-copy">
         <strong>Precifica<span>Mix</span></strong>
@@ -288,7 +288,7 @@ export default function Home() {
               <div className="eyebrow"><span>!</span> PREJUÍZO ESCONDIDO EM CADA COPO</div>
               <h1>Você pode vender muito açaí e ainda <em>perder dinheiro</em> em cada copo.</h1>
               <p className="hero-lead">
-                Descubra o custo real de cada copo e calcule, em poucos minutos, o preço certo para balcão e iFood — considerando ingredientes, embalagens, taxas e margem.
+                Descubra o custo real de cada copo e calcule, em poucos minutos, o preço certo para balcão e iFood. O sistema considera ingredientes, embalagens, taxas e margem.
               </p>
             </div>
             <div className="hero-action">
@@ -523,7 +523,7 @@ export default function Home() {
               <p>
                 Dessa parceria nasceu o Precifica Mix: uma solução direta para transformar contas
                 manuais em fichas técnicas claras, organizar custos e encontrar um preço de venda
-                mais seguro — mesmo para quem não entende de fórmulas ou sistemas complicados.
+                mais seguro, mesmo para quem não entende de fórmulas ou sistemas complicados.
               </p>
               <div className="founders-signature">
                 <span aria-hidden="true">✓</span>
@@ -582,35 +582,42 @@ export default function Home() {
         <div className="container offer-wrap">
           <div className="offer-copy">
             <Brand />
-            <span className="section-kicker">OFERTA ESPECIAL</span>
-            <h2>Pare de precificar no achismo.</h2>
-            <p>Calcule ingredientes, adicionais, embalagens, taxas e o preço certo de cada copo.</p>
+            <span className="section-kicker">NÃO É MAIS UM PACOTE DE PLANILHAS</span>
+            <h2>Uma ferramenta pronta para usar, sem depender de fórmulas ou aulas longas.</h2>
+            <p>Cadastre seus produtos, simule cenários e encontre o preço certo. O Precifica Mix faz as contas e organiza as informações para você.</p>
             <ul className="offer-benefits">
-              <li><CheckIcon /> Custos e fichas técnicas</li>
-              <li><CheckIcon /> Taxas do iFood, 99Food e cartão</li>
-              <li><CheckIcon /> Preço certo por canal</li>
+              <li><CheckIcon /> Precificação correta por canal</li>
+              <li><CheckIcon /> Simulação de vendas e lucro</li>
+              <li><CheckIcon /> Fichas técnicas completas</li>
               <li><CheckIcon /> Controle de estoque</li>
+              <li><CheckIcon /> Mais de 50 insumos para importar</li>
+              <li><CheckIcon /> Suporte humanizado</li>
             </ul>
           </div>
           <div className="offer-card-column">
             <div className="mobile-offer-headline">
-              <span>OFERTA ESPECIAL</span>
-              <h2>Pare de precificar no achismo.</h2>
-              <p>Calcule custos, taxas e o preço certo de cada canal em uma ferramenta simples.</p>
+              <span>NÃO É MAIS UM PACOTE DE PLANILHAS</span>
+              <h2>Uma ferramenta pronta para precificar melhor.</h2>
+              <p>O sistema organiza as informações e faz os cálculos para você.</p>
             </div>
             <div className="price-card">
-              <div className="limited-badge">PAGAMENTO ÚNICO</div>
-              <p>De <s>R$ 97,00</s> por:</p>
-              <div className="price"><span>R$</span><strong>47</strong><small>,00</small></div>
-              <div className="one-time"><span>✓</span><div><strong>Pagamento único</strong><small>Acesso completo ao Precifica Mix</small></div></div>
-              <div className="mobile-offer-benefits" aria-label="Benefícios incluídos">
-                <div><span>50+</span><strong>Importe 50 insumos</strong></div>
-                <div><span>●</span><strong>Suporte humanizado</strong></div>
-                <div><span>▣</span><strong>Controle de estoque</strong></div>
+              <div className="limited-badge">OFERTA DE LANÇAMENTO · POR TEMPO LIMITADO</div>
+              <p>De <s>R$ 97,00</s> por apenas:</p>
+              <div className="price"><span>R$</span><strong>27</strong><small>,00</small></div>
+              <div className="discount-callout"><strong>72% DE DESCONTO</strong><span>Economize R$ 70 nesta condição promocional</span></div>
+              <div className="one-time"><span>✓</span><div><strong>Pagamento único e sem assinatura</strong><small>Acesso completo ao Precifica Mix</small></div></div>
+              <div className="offer-inclusions" aria-label="Tudo o que está incluído na oferta">
+                <p>TUDO ISSO ESTÁ INCLUÍDO:</p>
+                <div><span>✓</span><strong>Precificação correta dos produtos</strong></div>
+                <div><span>✓</span><strong>Preço diferente por canal de venda</strong></div>
+                <div><span>✓</span><strong>Simulação de vendas e impacto no lucro</strong></div>
+                <div><span>✓</span><strong>Fichas técnicas e controle de estoque</strong></div>
+                <div><span>✓</span><strong>Mais de 50 insumos para importar</strong></div>
+                <div><span>✓</span><strong>Suporte humanizado</strong></div>
               </div>
               <TrackedCheckoutLink className="buy-button" baseUrl={CHECKOUT_URL}>
                 QUERO ACESSAR AGORA <span>→</span>
-                <small>Acesso após a confirmação</small>
+                <small>Pagamento único · acesso após a confirmação</small>
               </TrackedCheckoutLink>
               <div className="purchase-protection">
                 <div className="secure-purchase"><span>🔒</span><div><strong>COMPRA SEGURA</strong><small>Pagamento protegido pela Hotmart</small></div></div>

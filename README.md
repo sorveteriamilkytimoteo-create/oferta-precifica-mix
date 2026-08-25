@@ -1,4 +1,4 @@
-# Precifica Mix — Página de vendas
+# Precifica Mix: Página de vendas
 
 Página de vendas em Next.js 15 com encaminhamento completo de UTMs para o checkout da Hotmart.
 
