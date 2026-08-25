@@ -225,7 +225,7 @@ export function LossCalculator() {
           <span>PERDA ESTIMADA EM 30 DIAS</span>
           <strong>{money.format(monthlyLoss)}</strong>
           <p>
-            Isso equivale a <b>{Math.max(1, Math.round(monthlyLoss / 47))} vezes</b> o valor desta
+            Isso equivale a <b>{Math.max(1, Math.round(monthlyLoss / 27))} vezes</b> o valor desta
             oferta do Precifica Mix.
           </p>
           <a href="#oferta">QUERO PARAR DE PRECIFICAR NO ESCURO <span>→</span></a>
@@ -233,14 +233,5 @@ export function LossCalculator() {
         </div>
       </div>
     </section>
-  );
-}
-
-export function MobileOfferBar({ checkoutUrl }: { checkoutUrl: string }) {
-  return (
-    <div className="mobile-offer-bar" aria-label="Oferta do Precifica Mix">
-      <div><small>De R$ 97 por</small><strong>R$ 27,00</strong></div>
-      <TrackedCheckoutLink baseUrl={checkoutUrl}>QUERO ACESSAR</TrackedCheckoutLink>
-    </div>
   );
 }

@@ -5,7 +5,6 @@ import { DirectWhatsAppButton } from "./direct-whatsapp-button";
 import {
   InteractivePricingDemo,
   LossCalculator,
-  MobileOfferBar,
   RevealController,
 } from "./conversion-experience";
 
@@ -668,7 +667,6 @@ export default function Home() {
       <RecentSaleNotification />
       <DirectWhatsAppButton />
       <RevealController />
-      <MobileOfferBar checkoutUrl={CHECKOUT_URL} />
     </main>
   );
 }

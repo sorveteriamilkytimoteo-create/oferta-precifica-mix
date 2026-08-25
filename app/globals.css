@@ -669,16 +669,16 @@ footer { padding: 34px 0; border-top: 1px solid #e5e9e7; background: #fbfcfc; }.
 
 .reveal-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
-.mobile-offer-bar { display: none; }
 
 @media (max-width: 1100px) {
   .hero-grid { grid-template-columns: 1fr; gap: 20px; }
-  .hero-left, .hero-copy { max-width: 800px; margin-inline: auto; text-align: center; }
+  .hero-left { display: contents; }
+  .hero-copy { order: 1; max-width: 800px; margin-inline: auto; text-align: center; }
   .hero h1, .hero-lead { max-width: 790px; margin-inline: auto; }
-  .hero-action { margin-inline: auto; align-items: center; }
+  .product-stage { order: 2; transform: none; margin-inline: auto; }
+  .hero-action { order: 3; margin: 4px auto 0; align-items: center; }
   .hero-benefits { justify-content: center; }
   .microcopy { text-align: center; padding-left: 0; }
-  .product-stage { transform: none; margin-inline: auto; }
 }
 
 @media (max-width: 780px) {
@@ -710,16 +710,6 @@ footer { padding: 34px 0; border-top: 1px solid #e5e9e7; background: #fbfcfc; }.
   .live-recipe, .live-results, .loss-result { padding: 24px; }
   .live-results article > span { display: none; }
   .loss-grid { gap: 30px; }
-  .mobile-offer-bar {
-    position: fixed; z-index: 70; left: 10px; right: 10px; bottom: 9px; display: flex;
-    align-items: center; justify-content: space-between; gap: 12px; padding: 10px 11px 10px 15px;
-    color: white; background: rgba(6, 45, 38, .96); border: 1px solid rgba(255,255,255,.13);
-    border-radius: 15px; box-shadow: 0 18px 44px rgba(0,0,0,.28); backdrop-filter: blur(14px);
-  }
-  .mobile-offer-bar > div { display: flex; flex-direction: column; gap: 2px; }
-  .mobile-offer-bar small { color: #b8d5cb; font-size: 8px; }
-  .mobile-offer-bar strong { font-size: 17px; }
-  .mobile-offer-bar > a { padding: 13px 15px; color: #162206; background: #d8f45e; border-radius: 10px; font-size: 10px; font-weight: 900; }
   .direct-whatsapp { bottom: 84px; }
   .sale-notification { bottom: 84px; }
   footer { padding-bottom: 90px; }
