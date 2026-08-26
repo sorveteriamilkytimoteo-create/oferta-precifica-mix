@@ -546,22 +546,11 @@ footer { padding: 34px 0; border-top: 1px solid #e5e9e7; background: #fbfcfc; }.
 }
 /* Conversion redesign 2026-08 */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  background: rgba(255, 255, 255, .9);
+  position: relative;
+  background: white;
   border-bottom: 1px solid rgba(12, 75, 59, .08);
-  backdrop-filter: blur(16px);
 }
-.header-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.header-nav { display: flex; align-items: center; gap: 26px; margin-left: auto; }
-.header-nav a { color: #53645d; font-size: 12px; font-weight: 700; transition: color .2s ease; }
-.header-nav a:hover { color: var(--green-dark); }
-.header-cta {
-  display: inline-flex; align-items: center; gap: 9px; padding: 12px 17px; color: #11352b;
-  background: linear-gradient(135deg, #ffe55f, #ffc817); border: 1px solid #e9ba10;
-  border-radius: 12px; box-shadow: 0 8px 20px rgba(229, 180, 0, .16); font-size: 11px; font-weight: 900;
-}
+.header-inner { min-height: 70px; display: flex; align-items: center; justify-content: center; }
 
 .hero { padding: 76px 0 66px; }
 .hero-grid {
@@ -577,7 +566,7 @@ footer { padding: 34px 0; border-top: 1px solid #e5e9e7; background: #fbfcfc; }.
 .hero-lead { max-width: 575px; margin: 0; font-size: 18px; }
 .hero-action { grid-area: action; align-self: start; width: min(560px, 100%); align-items: flex-start; margin-top: 26px; }
 .hero-benefits { justify-content: flex-start; margin: 0 0 19px; }
-.primary-cta { width: min(100%, 550px); min-height: 78px; }
+.primary-cta { width: min(100%, 550px); min-height: 66px; padding-block: 15px; }
 .microcopy { width: min(100%, 550px); text-align: left; padding-left: 10px; }
 .product-stage { grid-area: visual; min-height: 480px; margin: 0; transform: scale(1.04); transform-origin: center left; }
 .browser-shell { width: min(860px, 100%); }
@@ -687,8 +676,7 @@ footer { padding: 34px 0; border-top: 1px solid #e5e9e7; background: #fbfcfc; }.
 }
 
 @media (max-width: 780px) {
-  .header-nav { display: none; }
-  .header-cta { padding: 10px 12px; font-size: 9px; }
+  .header-inner { min-height: 62px; }
   .hero { padding: 42px 0 38px; }
   .hero h1 { font-size: clamp(38px, 11vw, 50px); letter-spacing: -2.7px; }
   .hero-lead { font-size: 16px; }

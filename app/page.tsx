@@ -271,12 +271,6 @@ export default function Home() {
       <header className="site-header">
         <div className="container header-inner">
           <Brand />
-          <nav className="header-nav" aria-label="Navegação principal">
-            <a href="#demonstracao">Como funciona</a>
-            <a href="#prova-real">Quem criou</a>
-            <a href="#duvidas">Dúvidas</a>
-          </nav>
-          <a className="header-cta" href="#oferta">PRECIFICAR MEU AÇAÍ <span>→</span></a>
         </div>
       </header>
 
@@ -286,7 +280,7 @@ export default function Home() {
             <div className="eyebrow"><span>!</span> PREJUÍZO ESCONDIDO EM CADA COPO</div>
             <h1>Você pode vender muito açaí e ainda <em>perder dinheiro</em> em cada copo.</h1>
             <p className="hero-lead">
-              Descubra o custo real de cada copo e calcule, em poucos minutos, o preço certo para balcão e iFood. O sistema considera ingredientes, embalagens, taxas e margem.
+              Calcule o custo real do seu açaí e descubra o preço certo para balcão e iFood em poucos minutos.
             </p>
           </div>
           <ProductMockup />
@@ -297,8 +291,7 @@ export default function Home() {
               <span><CheckIcon /> Margem e preço ideal</span>
             </div>
             <a className="primary-cta" href="#oferta">
-              QUERO SABER SE MEU AÇAÍ DÁ LUCRO <span>→</span>
-              <small>Pagamento único · acesso completo · sem assinatura</small>
+              QUERO PRECIFICAR MEU AÇAÍ <span>→</span>
             </a>
             <p className="microcopy"><span aria-hidden="true">🔒</span> Compra segura pela Hotmart · garantia de 7 dias</p>
           </div>
