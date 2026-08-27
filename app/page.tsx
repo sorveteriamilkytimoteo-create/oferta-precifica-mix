@@ -281,10 +281,10 @@ export default function Home() {
       <section className="hero" data-reveal>
         <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow"><span>!</span> PREJUÍZO ESCONDIDO EM CADA COPO</div>
-            <h1>Você pode vender muito açaí e ainda <em>perder dinheiro</em> em cada copo.</h1>
+            <div className="eyebrow"><span>!</span> PARA DONOS DE AÇAÍTERIAS</div>
+            <h1>O problema não é só vender pouco. <em>É vender sem saber o que sobra.</em></h1>
             <p className="hero-lead">
-              Calcule o custo real do seu açaí e descubra o preço certo para balcão e iFood em poucos minutos.
+              Você pode estar cheio de pedidos e, ainda assim, trabalhar para pagar ingredientes, taxas e despesas.
             </p>
           </div>
           <ProductMockup />
@@ -328,8 +328,8 @@ export default function Home() {
         <div className="container">
           <div className="section-heading centered">
             <span className="section-kicker">O PREJUÍZO QUE NÃO APARECE</span>
-            <h2>O problema não é só vender pouco.<br /><em>É vender sem saber o lucro real.</em></h2>
-            <p>Você pode estar cheio de pedidos e, ainda assim, trabalhar para pagar ingredientes, taxas e despesas.</p>
+            <h2>Três erros silenciosos podem fazer seus pedidos <em>trabalharem contra o lucro.</em></h2>
+            <p>O prejuízo geralmente começa na forma como o preço é definido: copiando o concorrente, multiplicando o custo por dois ou confundindo faturamento com lucro.</p>
           </div>
           <div className="pain-grid">
             {painPoints.map((item) => (

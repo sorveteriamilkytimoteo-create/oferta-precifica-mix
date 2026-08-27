@@ -588,8 +588,8 @@ footer { padding: 34px 0; border-top: 1px solid #e5e9e7; background: #fbfcfc; }.
   row-gap: 0;
   align-items: center;
 }
-.hero-copy { grid-area: copy; align-self: end; position: relative; z-index: 7; max-width: 590px; text-align: left; }
-.hero h1 { max-width: 590px; margin: 20px 0 18px; font-size: clamp(45px, 4.1vw, 66px); line-height: .98; }
+.hero-copy { grid-area: copy; align-self: end; position: relative; z-index: 7; max-width: 640px; text-align: left; }
+.hero h1 { max-width: 640px; margin: 20px 0 18px; font-size: clamp(42px, 3.65vw, 58px); line-height: 1.02; letter-spacing: -3px; }
 .hero-lead { max-width: 575px; margin: 0; font-size: 18px; }
 .hero-action { grid-area: action; align-self: start; width: min(560px, 100%); align-items: flex-start; margin-top: 26px; }
 .hero-benefits { justify-content: flex-start; margin: 0 0 19px; }
