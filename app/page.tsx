@@ -190,7 +190,7 @@ const salesChannels = [
   {
     icon: "%",
     title: "Máquinas de cartão",
-    text: "Considere débito, crédito e parcelamento para enxergar quanto realmente sobra em cada venda.",
+    text: "Considere débito, crédito e parcelamento para enxergar quanto realmente lucra em cada venda.",
   },
   {
     icon: "⌁",
@@ -232,6 +232,10 @@ const faqs = [
   {
     question: "Como recebo o acesso depois da compra?",
     answer: "Após a confirmação do pagamento, os dados de acesso e as orientações são enviados para o e-mail informado na Hotmart.",
+  },
+  {
+    question: "Vou receber ajuda para começar?",
+    answer: "Sim. Você recebe videoaulas com o passo a passo, acompanhamento inicial para organizar os primeiros cadastros e suporte humanizado para tirar dúvidas sobre o uso da ferramenta.",
   },
   {
     question: "Tenho garantia?",
@@ -290,10 +294,15 @@ export default function Home() {
               <span><CheckIcon /> Taxas por canal</span>
               <span><CheckIcon /> Margem e preço ideal</span>
             </div>
+            <div className="hero-offer-preview" aria-label="Oferta especial do Precifica Mix">
+              <span>OFERTA ESPECIAL</span>
+              <div><small>por apenas</small><strong>R$ 27</strong></div>
+              <p>Pagamento único · videoaulas · suporte humanizado</p>
+            </div>
             <a className="primary-cta" href="#oferta">
               QUERO PRECIFICAR MEU AÇAÍ <span>→</span>
             </a>
-            <p className="microcopy"><span aria-hidden="true">🔒</span> Compra segura pela Hotmart · garantia de 7 dias</p>
+            <p className="microcopy"><span aria-hidden="true">🔒</span> Acesso imediato · compra segura pela Hotmart · garantia de 7 dias</p>
           </div>
         </div>
       </section>
@@ -319,7 +328,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading centered">
             <span className="section-kicker">O PREJUÍZO QUE NÃO APARECE</span>
-            <h2>O problema não é só vender pouco.<br /><em>É vender sem saber o que sobra.</em></h2>
+            <h2>O problema não é só vender pouco.<br /><em>É vender sem saber o lucro real.</em></h2>
             <p>Você pode estar cheio de pedidos e, ainda assim, trabalhar para pagar ingredientes, taxas e despesas.</p>
           </div>
           <div className="pain-grid">
@@ -502,7 +511,7 @@ export default function Home() {
               <p>
                 O Precifica Mix nasceu dentro de uma sorveteria real, a partir de um problema que
                 muitos donos de negócios de alimentação conhecem: vender, trabalhar muito e ainda
-                não saber exatamente quanto sobra em cada produto.
+                não saber exatamente quanto lucra em cada produto.
               </p>
               <p>
                 De um lado, mais de 8 anos de experiência prática em uma rede de sorveterias, com
@@ -568,30 +577,68 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="guidance-section section-space" aria-labelledby="guidance-title" data-reveal>
+        <div className="container">
+          <div className="section-heading centered">
+            <span className="section-kicker">VOCÊ NÃO PRECISA DESCOBRIR TUDO SOZINHO</span>
+            <h2 id="guidance-title">Ferramenta simples, orientação para começar e <em>ajuda quando precisar.</em></h2>
+            <p>Além do acesso ao sistema, você recebe conteúdos e suporte para transformar seus dados em uma precificação mais segura.</p>
+          </div>
+          <div className="guidance-grid">
+            <article>
+              <span aria-hidden="true">▶</span>
+              <h3>Videoaulas passo a passo</h3>
+              <p>Aprenda a cadastrar insumos, montar fichas técnicas e conferir os preços recomendados sem depender de aulas longas.</p>
+            </article>
+            <article>
+              <span aria-hidden="true">1</span>
+              <h3>Acompanhamento inicial</h3>
+              <p>Receba orientações para organizar os primeiros cadastros e começar a utilizar a ferramenta com mais segurança.</p>
+            </article>
+            <article>
+              <span aria-hidden="true">♥</span>
+              <h3>Suporte humanizado</h3>
+              <p>Quando surgir uma dúvida sobre o uso, você fala com uma pessoa de verdade e recebe uma orientação clara.</p>
+            </article>
+          </div>
+          <div className="guarantee-banner">
+            <strong>7</strong>
+            <div>
+              <span>GARANTIA INCONDICIONAL DE 7 DIAS</span>
+              <h3>Conheça o Precifica Mix sem correr risco.</h3>
+              <p>Cadastre seus produtos, faça suas primeiras precificações e confira se a ferramenta funciona para sua operação. Se não fizer sentido, você pode solicitar o reembolso dentro do prazo da garantia.</p>
+            </div>
+            <a href="#oferta">QUERO COMEÇAR SEM RISCO <span>→</span></a>
+          </div>
+        </div>
+      </section>
+
       <section id="oferta" className="offer-section section-space">
         <div className="container offer-wrap">
           <div className="offer-copy">
             <Brand />
-            <span className="section-kicker">NÃO É MAIS UM PACOTE DE PLANILHAS</span>
-            <h2>Uma ferramenta pronta para usar, sem depender de fórmulas ou aulas longas.</h2>
-            <p>Cadastre seus produtos, simule cenários e encontre o preço certo. O Precifica Mix faz as contas e organiza as informações para você.</p>
+            <span className="section-kicker">OFERTA ESPECIAL · PAGAMENTO ÚNICO</span>
+            <h2>Uma ferramenta pronta para usar, com orientação para começar.</h2>
+            <p>Cadastre seus produtos, simule cenários e encontre o preço certo. O Precifica Mix faz as contas, organiza as informações e ainda oferece ajuda para você dar os primeiros passos.</p>
             <ul className="offer-benefits">
               <li><CheckIcon /> Precificação correta por canal</li>
               <li><CheckIcon /> Simulação de vendas e lucro</li>
               <li><CheckIcon /> Fichas técnicas completas</li>
               <li><CheckIcon /> Controle de estoque</li>
               <li><CheckIcon /> Mais de 50 insumos para importar</li>
+              <li><CheckIcon /> Videoaulas passo a passo</li>
+              <li><CheckIcon /> Acompanhamento inicial</li>
               <li><CheckIcon /> Suporte humanizado</li>
             </ul>
           </div>
           <div className="offer-card-column">
             <div className="mobile-offer-headline">
-              <span>NÃO É MAIS UM PACOTE DE PLANILHAS</span>
-              <h2>Uma ferramenta pronta para precificar melhor.</h2>
-              <p>O sistema organiza as informações e faz os cálculos para você.</p>
+              <span>OFERTA ESPECIAL · PAGAMENTO ÚNICO</span>
+              <h2>Precifique melhor com ferramenta e orientação.</h2>
+              <p>O sistema faz os cálculos, e você recebe ajuda para começar.</p>
             </div>
             <div className="price-card">
-              <div className="limited-badge">OFERTA DE LANÇAMENTO · POR TEMPO LIMITADO</div>
+              <div className="limited-badge">OFERTA ESPECIAL</div>
               <p>De <s>R$ 97,00</s> por apenas:</p>
               <div className="price"><span>R$</span><strong>27</strong><small>,00</small></div>
               <div className="discount-callout"><strong>72% DE DESCONTO</strong><span>Economize R$ 70 nesta condição promocional</span></div>
@@ -603,11 +650,13 @@ export default function Home() {
                 <div><span>✓</span><strong>Simulação de vendas e impacto no lucro</strong></div>
                 <div><span>✓</span><strong>Fichas técnicas e controle de estoque</strong></div>
                 <div><span>✓</span><strong>Mais de 50 insumos para importar</strong></div>
+                <div><span>✓</span><strong>Videoaulas com o passo a passo</strong></div>
+                <div><span>✓</span><strong>Acompanhamento inicial</strong></div>
                 <div><span>✓</span><strong>Suporte humanizado</strong></div>
               </div>
               <TrackedCheckoutLink className="buy-button" baseUrl={CHECKOUT_URL}>
                 QUERO ACESSAR AGORA <span>→</span>
-                <small>Pagamento único · acesso após a confirmação</small>
+                <small>Pagamento único · acesso imediato · sem mensalidade</small>
               </TrackedCheckoutLink>
               <div className="purchase-protection">
                 <div className="secure-purchase"><span>🔒</span><div><strong>COMPRA SEGURA</strong><small>Pagamento protegido pela Hotmart</small></div></div>
