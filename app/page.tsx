@@ -296,7 +296,7 @@ export default function Home() {
             </div>
             <div className="hero-offer-preview" aria-label="Oferta especial do Precifica Mix">
               <span>OFERTA ESPECIAL</span>
-              <div><small>por apenas</small><strong>R$ 27</strong></div>
+              <div><small>por apenas</small><strong>R$ 37</strong></div>
               <p>Pagamento único · videoaulas · suporte humanizado</p>
             </div>
             <a className="primary-cta" href="#oferta">
