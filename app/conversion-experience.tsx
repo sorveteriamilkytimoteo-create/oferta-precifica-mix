@@ -90,11 +90,10 @@ export function InteractivePricingDemo() {
     <section className="interactive-demo section-space" id="demonstracao" data-reveal>
       <div className="container">
         <div className="section-heading centered">
-          <span className="section-kicker">PRECIFICAÇÃO REAL DE UM AÇAÍ</span>
-          <h2>Veja exatamente o que o sistema considera <em>antes de sugerir o preço.</em></h2>
+          <span className="section-kicker">O APP NA PRÁTICA</span>
+          <h2>Por que um açaí que custa R$ 16,17 para fazer precisa sair por <em>R$ 30,99 no balcão e R$ 39,99 no iFood?</em></h2>
           <p>
-            Esta é uma tela real do Precifica Mix calculando o Açaí 700 ml. O sistema reúne a ficha
-            técnica, as taxas de cada canal e mostra o impacto financeiro do ajuste.
+            Quando você soma apenas o açaí e os complementos, parece que está lucrando alto. Mas quando entram na conta copo, tampa, colher, perdas, custos fixos e a taxa do aplicativo (como os 17,19% do iFood), o custo real sobe e o preço precisa subir junto. Veja na prática como o <strong>Precifica Mix</strong> abre essa conta automaticamente para você, antes mesmo de publicar o preço no cardápio:
           </p>
         </div>
 
@@ -224,7 +223,7 @@ export function LossCalculator() {
           <span>PERDA ESTIMADA EM 30 DIAS</span>
           <strong>{money.format(monthlyLoss)}</strong>
           <p>
-            Isso equivale a <b>{Math.max(1, Math.round(monthlyLoss / 37))} vezes</b> o valor desta
+            Isso equivale a <b>{Math.max(1, Math.round(monthlyLoss / 47))} vezes</b> o valor desta
             oferta do Precifica Mix.
           </p>
           <a href="#oferta">QUERO PARAR DE PRECIFICAR NO ESCURO <span>→</span></a>

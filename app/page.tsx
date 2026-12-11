@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { TrackedCheckoutLink } from "./tracking";
+import { OfferPlans } from "./offer-plans";
 import { RecentSaleNotification } from "./recent-sale-notification";
 import { DirectWhatsAppButton } from "./direct-whatsapp-button";
 import {
@@ -9,6 +9,7 @@ import {
 } from "./conversion-experience";
 
 const CHECKOUT_URL =
+  process.env.NEXT_PUBLIC_HOTMART_CHECKOUT_URL ||
   "https://pay.hotmart.com/D106845746F?off=dbag2uwj&checkoutMode=10";
 
 const softwareSchema = {
@@ -21,7 +22,7 @@ const softwareSchema = {
     "Ferramenta de precificação, fichas técnicas e controle de estoque para açaíterias.",
   offers: {
     "@type": "Offer",
-    price: "37.00",
+    price: "47.00",
     priceCurrency: "BRL",
     url: CHECKOUT_URL,
   },
@@ -43,132 +44,21 @@ function CheckIcon() {
   return <span className="check-icon" aria-hidden="true">✓</span>;
 }
 
-function ProductMockup() {
-  const ingredients = [
-    ["Copo 700 ml", "1 un", "R$ 0,40"],
-    ["Tampa 700 ml", "1 un", "R$ 0,20"],
-    ["Colher Descartável", "1 un", "R$ 0,14"],
-    ["Guardanapo", "3 un", "R$ 0,03"],
-    ["Sacola", "1 un", "R$ 0,05"],
-    ["Creme de Açaí", "563 g", "R$ 7,29"],
-    ["Leite em Pó", "90 g", "R$ 1,44"],
-    ["Creme de Ovomaltine", "100 g", "R$ 3,60"],
-    ["Banana", "50 g", "R$ 0,40"],
-    ["Morango", "50 g", "R$ 2,63"],
-  ];
-
-  return (
-    <div className="product-stage" aria-label="Ficha técnica real e precificação do Açaí 700 ml no Precifica Mix">
-      <div className="glow glow-one" />
-      <div className="glow glow-two" />
-      <div className="browser-shell">
-        <div className="browser-bar">
-          <span /><span /><span />
-          <div className="browser-address">app.precificamix.com.br</div>
-        </div>
-        <div className="app-shell">
-          <aside className="app-sidebar">
-            <div className="mini-brand"><b>P</b><span>Precifica<span>Mix</span></span></div>
-            {['Visão Geral', 'Insumos', 'Produtos', 'Precificação', 'Estoque'].map((item, index) => (
-              <div className={`menu-item ${index === 3 ? 'active' : ''}`} key={item}>
-                <i aria-hidden="true" />{item}
-              </div>
-            ))}
-          </aside>
-          <div className="app-content">
-            <div className="app-heading">
-              <div><small>FICHA TÉCNICA</small><strong>Açaí 700 ml personalizado</strong></div>
-              <span>CUSTO REAL CALCULADO</span>
-            </div>
-
-            <div className="burger-pricing-grid">
-              <div className="ingredient-panel">
-                <div className="panel-title"><span>1</span><div><small>COMPOSIÇÃO DO PRODUTO</small><strong>Ingredientes, complementos e embalagens</strong></div></div>
-                <div className="ingredient-list">
-                  {ingredients.map(([name, qty, price]) => (
-                    <div key={name}><span>{name}<small style={{display:'block', opacity:.6, fontSize:'9px'}}>{qty}</small></span><b>{price}</b></div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="channel-panel">
-                <div className="panel-title"><span>2</span><div><small>RESULTADOS POR CANAL</small><strong>Preço recomendado</strong></div></div>
-                <div className="channel-result counter-result">
-                  <div><small>BALCÃO · LOJA FÍSICA</small><strong>R$ 30,99</strong></div>
-                  <span><small>MARGEM REAL</small><b>40,83%</b></span>
-                  <span><small>CMV</small><b>52,17%</b></span>
-                </div>
-                <div className="channel-result ifood-channel">
-                  <div><small>IFOOD · DELIVERY APP</small><strong>R$ 39,99</strong></div>
-                  <span><small>MARGEM REAL</small><b>40,38%</b></span>
-                  <span><small>CMV</small><b>40,43%</b></span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pricing-summary">
-              <div><small>CUSTO DA RECEITA</small><strong>R$ 16,17</strong></div>
-              <span>→</span>
-              <div><small>BALCÃO</small><strong>R$ 30,99</strong></div>
-              <span>→</span>
-              <div className="recommended-price"><small>IFOOD / DELIVERY APP</small><strong>R$ 39,99</strong></div>
-            </div>
-            <div className="automatic-note"><span>✓</span> + R$ 9,00 no iFood para compensar taxas e comissões.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const painPoints = [
   {
     number: "01",
-    title: "Copiar o preço do concorrente",
-    text: "Ele tem outros custos, fornecedores e porções. O preço que funciona para ele pode dar prejuízo para você.",
+    title: "Copiar o preço da açaíteria da região",
+    text: "O aluguel, as perdas e o fornecedor do concorrente não são os seus. Copiar o preço dele sem conhecer o seu CMV é arriscar trabalhar no vermelho justamente nos dias de maior movimento.",
   },
   {
     number: "02",
-    title: "Multiplicar o custo por dois",
-    text: "Essa conta ignora embalagem, perdas, taxas, despesas e a margem que o seu negócio realmente precisa.",
+    title: "Esquecer o custo invisível dos adicionais, do copo e da taxa do app",
+    text: "Cada colher, tampa, sacola, adicional extra, taxa de maquininha e comissão de delivery come uma fatia da margem. Sem ratear isso na ficha técnica, o faturamento sobe e o caixa continua apertado.",
   },
   {
     number: "03",
-    title: "Achar que faturamento é lucro",
-    text: "Dinheiro entrando não significa dinheiro sobrando. Sem ficha técnica, o prejuízo pode estar escondido no cardápio.",
-  },
-];
-
-const features = [
-  {
-    icon: "⌁",
-    title: "Custo exato por ingrediente",
-    text: "Saiba quanto cada grama, ml ou unidade representa no custo final da receita.",
-  },
-  {
-    icon: "▤",
-    title: "Fichas técnicas padronizadas",
-    text: "Registre ingredientes, rendimento, porções e embalagens em um único lugar.",
-  },
-  {
-    icon: "$",
-    title: "Preço ideal de venda",
-    text: "Defina sua margem e encontre um preço coerente para balcão, delivery e outros canais.",
-  },
-  {
-    icon: "▣",
-    title: "Estoque organizado",
-    text: "Acompanhe entradas, saídas e o valor dos insumos para reduzir desperdícios.",
-  },
-  {
-    icon: "↗",
-    title: "Histórico de custos",
-    text: "Veja alterações de preço e entenda quando seus produtos precisam ser recalculados.",
-  },
-  {
-    icon: "✓",
-    title: "Diagnóstico do cardápio",
-    text: "Identifique produtos fora da margem e priorize o que precisa de correção primeiro.",
+    title: "Usar planilhas travadas que ninguém atualiza",
+    text: "O fornecedor reajusta o creme de açaí ou o leite em pó numa terça, mas a planilha fica parada porque dá trabalho mexer nas fórmulas, e você passa semanas vendendo com a margem defasada.",
   },
 ];
 
@@ -184,62 +74,50 @@ const audiences = [
 const salesChannels = [
   {
     icon: "↗",
-    title: "iFood e delivery",
-    text: "Inclua a comissão percentual e as cobranças do canal para não absorver taxas sem perceber.",
+    title: "iFood e delivery (17,19%)",
+    text: "Embuta a taxa de 17,19% e os custos do canal para não trabalhar sem lucro no app.",
   },
   {
     icon: "%",
     title: "Máquinas de cartão",
-    text: "Considere débito, crédito e parcelamento para enxergar quanto realmente lucra em cada venda.",
+    text: "Considere taxas de débito, crédito e parcelamento direto na margem do produto.",
   },
   {
     icon: "⌁",
     title: "99Food e marketplaces",
-    text: "Configure as condições de cada plataforma e compare o preço necessário por canal.",
+    text: "Compare o preço ideal de cada canal sem misturar margens diferentes.",
   },
   {
     icon: "▣",
     title: "Balcão e retirada",
-    text: "Mantenha preços coerentes sem misturar custos de canais com operações diferentes.",
+    text: "Defina o preço do balcão com margem líquida real e use-o como base para os demais canais.",
   },
 ];
 
 const faqs = [
   {
-    question: "Preciso entender de finanças ou precificação?",
-    answer: "Não. O Precifica Mix foi criado para simplificar. Você informa os valores e quantidades da sua operação, e a ferramenta organiza os cálculos para mostrar custo, margem e preço recomendado.",
+    question: "Preciso entender de finanças ou planilhas?",
+    answer: "Não. Você informa o que paga nos insumos e embalagens, e o Precifica Mix faz os cálculos automaticamente.",
   },
   {
-    question: "O pagamento é mensal?",
-    answer: "Não. Nesta oferta, o pagamento é único e não existe assinatura mensal recorrente.",
-  },
-  {
-    question: "Os insumos já vêm cadastrados?",
-    answer: "Você recebe uma biblioteca inicial com ingredientes, complementos e embalagens comuns em açaíterias para acelerar a configuração. Depois, pode ajustar preços e criar seus próprios itens.",
+    question: "O que eu recebo pelos R$ 47?",
+    answer: "O app Precifica Mix completo (fichas técnicas, preço por canal, simulador de custos, estoque e histórico), as videoaulas, o acompanhamento inicial e o suporte no WhatsApp.",
   },
   {
     question: "Funciona para todos os produtos da minha açaíteria?",
-    answer: "Sim. Você pode criar fichas para copos de diferentes tamanhos, açaís personalizados, adicionais, combos e outros produtos, usando os ingredientes, porções e embalagens reais da sua operação.",
+    answer: "Sim. Você pode criar fichas para copos de tamanhos diferentes, açaís personalizados, adicionais, combos e outros produtos, usando os ingredientes, porções e embalagens reais da sua operação.",
   },
   {
-    question: "Consigo considerar taxas do iFood e da máquina de cartão?",
-    answer: "Sim. Você pode configurar os custos dos canais de venda, como comissão do iFood, taxas de outros marketplaces e percentuais das máquinas de cartão, para analisar quanto cada venda realmente deixa no caixa.",
+    question: "Tem mensalidade ou cobrança extra?",
+    answer: "Não. O pagamento é único, de R$ 47, com acesso imediato após a compra.",
   },
   {
-    question: "Consigo acessar pelo celular?",
-    answer: "Sim. A ferramenta funciona pelo navegador e se adapta a celular, tablet e computador. Para cadastros maiores, o computador pode deixar o trabalho ainda mais confortável.",
+    question: "Já vem com insumos cadastrados e taxa do iFood?",
+    answer: "Sim. Você conta com 50 modelos de insumos para agilizar o início e pode configurar a taxa de 17,19% do iFood, outros canais e cartão.",
   },
   {
-    question: "Como recebo o acesso depois da compra?",
-    answer: "Após a confirmação do pagamento, os dados de acesso e as orientações são enviados para o e-mail informado na Hotmart.",
-  },
-  {
-    question: "Vou receber ajuda para começar?",
-    answer: "Sim. Você recebe videoaulas com o passo a passo, acompanhamento inicial para organizar os primeiros cadastros e suporte humanizado para tirar dúvidas sobre o uso da ferramenta.",
-  },
-  {
-    question: "Tenho garantia?",
-    answer: "Sim. Você tem 7 dias para conhecer a ferramenta. Se ela não fizer sentido para o seu negócio, pode solicitar o reembolso dentro do prazo pela plataforma.",
+    question: "Funciona no celular e tem garantia?",
+    answer: "Sim. Funciona no navegador de celular, tablet e computador, com acesso imediato após a compra e garantia de 7 dias pela Hotmart.",
   },
 ];
 
@@ -260,7 +138,33 @@ function MiniPricingScreen() {
         <span>=</span>
         <div className="recommended"><small>PREÇO NO BALCÃO</small><strong>R$ 30,99</strong></div>
       </div>
-      <div className="healthy-message"><span>✓</span> Este produto está dentro da margem desejada.</div>
+      <div className="healthy-message"><span>✓</span> Margem saudável calculada com base no custo real da receita.</div>
+    </div>
+  );
+}
+
+function HeroSocialProof() {
+  const avatars = [
+    { initials: "MM", bg: "#047857" },
+    { initials: "PS", bg: "#15803d" },
+    { initials: "MA", bg: "#0f766e" },
+    { initials: "LC", bg: "#b45309" },
+    { initials: "RF", bg: "#065f46" },
+  ];
+  return (
+    <div className="pm-hero-proof" aria-label="Donos de açaíterias e sorveterias que usam o Precifica Mix">
+      <div className="pm-hero-avatars" aria-hidden="true">
+        {avatars.map((a) => (
+          <span key={a.initials} style={{ backgroundColor: a.bg }}>
+            {a.initials}
+          </span>
+        ))}
+      </div>
+      <div className="pm-hero-proof-copy">
+        <p>
+          <strong>+200 donos de açaíterias e sorveterias</strong> já protegem a margem dos seus copos com o Precifica Mix.
+        </p>
+      </div>
     </div>
   );
 }
@@ -281,51 +185,68 @@ export default function Home() {
       <section className="hero" data-reveal>
         <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow"><span>!</span> PARA DONOS DE AÇAÍTERIAS</div>
-            <h1>O problema não é só vender pouco. <em>É vender sem saber o que sobra.</em></h1>
+            <div className="eyebrow"><span>✓</span> SISTEMA PRECIFICAÇÃO &amp; CMV LUCRATIVO</div>
+            <h1>Seu açaí vende, mas o <span className="hero-red">lucro some</span>? Descubra o <em>preço certo</em> em poucos minutos e <em>lucre mais.</em></h1>
             <p className="hero-lead">
-              Você pode estar cheio de pedidos e, ainda assim, trabalhar para pagar ingredientes, taxas e despesas.
+              Com o <strong>Sistema Precificação &amp; CMV Lucrativo (Precifica Mix)</strong>, você monta a ficha técnica dos seus copos, adicionais e combos em minutos e coloca na conta embalagens, perdas, custos fixos e taxas de aplicativos. Você descobre o preço exato para sobrar lucro líquido de verdade em cada copo.
             </p>
           </div>
-          <ProductMockup />
+          <div className="hero-video">
+            <div className="hero-mockup">
+              <div className="hero-mockup-bar">
+                <span>🍇 Açaí 700 ml</span>
+                <b>Custo R$ 16,17</b>
+              </div>
+              <Image
+                src="/mockup-preco-recomendado-acai.jpg"
+                alt="Tela do Precifica Mix com preço recomendado, margem real, CMV e comparativo entre balcão e iFood para o Açaí 700 ml"
+                width={816}
+                height={1014}
+                sizes="(max-width: 900px) 82vw, 340px"
+                priority
+              />
+            </div>
+            <span className="hero-video-tag">Tela real do app: preço certo, CMV e margem do copo</span>
+          </div>
           <div className="hero-action">
             <div className="hero-benefits">
-              <span><CheckIcon /> Custo por copo</span>
-              <span><CheckIcon /> Taxas por canal</span>
-              <span><CheckIcon /> Margem e preço ideal</span>
+              <span><CheckIcon /> Videoaulas + WhatsApp</span>
+              <span><CheckIcon /> 50 insumos prontos</span>
+              <span><CheckIcon /> 7 dias de garantia</span>
             </div>
-            
             <a className="primary-cta" href="#oferta">
-              QUERO PRECIFICAR MEU AÇAÍ <span>→</span>
+              QUERO DESCOBRIR MEU PREÇO IDEAL AGORA <span>→</span>
             </a>
-            <p className="microcopy"><span aria-hidden="true">🔒</span> Acesso imediato · compra segura pela Hotmart · garantia de 7 dias</p>
+            <HeroSocialProof />
+            <p className="microcopy"><span aria-hidden="true">🔒</span> Pagamento único · Suporte no WhatsApp · 7 dias de garantia: não gostou, devolvemos</p>
           </div>
         </div>
       </section>
 
+      <InteractivePricingDemo />
+
       <section className="trust-strip" aria-label="Benefícios de compra">
         <div className="container trust-grid">
           <div><b>✓</b><span><strong>Pagamento único</strong><small>Sem mensalidade ou fidelidade</small></span></div>
-          <div><b className="client-count">+200</b><span><strong>Mais de 200 clientes</strong><small>Utilizando e aumentando seus lucros</small></span></div>
-          <div><b>✓</b><span><strong>Garantia de 7 dias</strong><small>Você testa sem correr risco</small></span></div>
-          <div><b>✓</b><span><strong>Feito para açaíterias</strong><small>Do insumo ao preço do copo</small></span></div>
+          <div><b className="client-count">+200</b><span><strong>Açaíterias e sorveterias</strong><small>Já precificam com o Precifica Mix</small></span></div>
+          <div><b>✓</b><span><strong>Garantia de 7 dias</strong><small>Teste sem risco na Hotmart</small></span></div>
+          <div><b>✓</b><span><strong>Suporte no WhatsApp</strong><small>Ajuda de uma pessoa de verdade</small></span></div>
         </div>
       </section>
 
       <section className="credibility-bar" aria-label="Por que confiar no Precifica Mix">
         <div className="container credibility-grid">
           <div><strong>Operação real</strong><span>Criado dentro de uma sorveteria</span></div>
-          <div><strong>Não é planilha</strong><span>Sistema guiado e fácil de usar</span></div>
-          <div><strong>Preço por canal</strong><span>Balcão, delivery e aplicativos</span></div>
+          <div><strong>Sem planilha complexa</strong><span>Sistema guiado no navegador</span></div>
+          <div><strong>Foco em lucro real</strong><span>Balcão, iFood e maquininha na conta</span></div>
         </div>
       </section>
 
       <section className="pain-section section-space">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-kicker">O PREJUÍZO QUE NÃO APARECE</span>
-            <h2>Três erros silenciosos podem fazer seus pedidos <em>trabalharem contra o lucro.</em></h2>
-            <p>O prejuízo geralmente começa na forma como o preço é definido: copiando o concorrente, multiplicando o custo por dois ou confundindo faturamento com lucro.</p>
+            <span className="section-kicker">OS 3 VAZAMENTOS INVISÍVEIS</span>
+            <h2>Os 3 vazamentos silenciosos que consomem <em>o lucro do cardápio</em> todos os dias</h2>
           </div>
           <div className="pain-grid">
             {painPoints.map((item) => (
@@ -339,14 +260,12 @@ export default function Home() {
           <div className="belief-card">
             <div className="belief-icon">!</div>
             <div>
-              <strong>Você não precisa ser bom com números para precificar certo.</strong>
-              <p>O Precifica Mix transforma contas complicadas em um processo guiado. Se você conhece a sua receita, consegue organizar seus preços.</p>
+              <strong>Você não precisa ser expert em finanças para precificar certo.</strong>
+              <p>O Precifica Mix guia o cálculo passo a passo: você coloca insumos e margens e vê o preço ideal por canal.</p>
             </div>
           </div>
         </div>
       </section>
-
-      <InteractivePricingDemo />
 
       <LossCalculator />
 
@@ -355,33 +274,15 @@ export default function Home() {
           <div className="solution-copy">
             <span className="section-kicker">DA RECEITA AO PREÇO IDEAL</span>
             <h2>Chega de decidir no escuro.</h2>
-            <p>Monte a ficha técnica uma vez e deixe o sistema transformar ingredientes, rendimentos e despesas em informação clara para você agir.</p>
+            <p>Monte a ficha técnica uma vez e enxergue custo, margem e preço recomendado antes de vender.</p>
             <ul className="check-list">
-              <li><CheckIcon /><span><strong>Custos atualizados automaticamente</strong><small>Altere o preço de um insumo e veja o impacto nos produtos.</small></span></li>
-              <li><CheckIcon /><span><strong>Margem visível antes de vender</strong><small>Saiba se o preço está saudável sem esperar fechar o mês.</small></span></li>
-              <li><CheckIcon /><span><strong>Decisões com mais segurança</strong><small>Ajuste porção, fornecedor ou preço com base em números reais.</small></span></li>
+              <li><CheckIcon /><span><strong>Custos atualizados rápido</strong><small>Ajuste o preço do insumo e veja o impacto nos seus copos.</small></span></li>
+              <li><CheckIcon /><span><strong>Margem clara por canal</strong><small>Evite perder lucro com taxas e embalagens esquecidas.</small></span></li>
+              <li><CheckIcon /><span><strong>Insumos prontos para começar</strong><small>50 modelos de insumos de açaíteria para você adaptar e sair precificando.</small></span></li>
             </ul>
-            <a className="text-cta" href="#oferta">QUERO VER A OFERTA <span>→</span></a>
+            <a className="text-cta" href="#oferta">QUERO DESCOBRIR MEU PREÇO IDEAL <span>→</span></a>
           </div>
           <MiniPricingScreen />
-        </div>
-      </section>
-
-      <section className="features-section section-space">
-        <div className="container">
-          <div className="section-heading centered">
-            <span className="section-kicker">TUDO O QUE VOCÊ PRECISA PARA COMEÇAR</span>
-            <h2>Um processo simples para colocar<br /><em>seu cardápio sob controle.</em></h2>
-          </div>
-          <div className="features-grid">
-            {features.map((feature) => (
-              <article className="feature-card" key={feature.title}>
-                <span className="feature-icon">{feature.icon}</span>
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -389,11 +290,8 @@ export default function Home() {
         <div className="container">
           <div className="section-heading centered">
             <span className="section-kicker">LUCRO DIFERENTE EM CADA CANAL</span>
-            <h2>O preço que funciona no balcão pode dar <em>prejuízo no delivery.</em></h2>
-            <p>
-              O Precifica Mix permite considerar as taxas dos canais de venda para você não confundir
-              faturamento com o valor que realmente fica no caixa.
-            </p>
+            <h2>O preço do balcão pode dar <em>prejuízo no delivery.</em></h2>
+            <p>Configure taxas de iFood, maquininhas e marketplaces para proteger sua margem em cada pedido.</p>
           </div>
           <div className="channels-grid">
             {salesChannels.map((channel) => (
@@ -407,8 +305,8 @@ export default function Home() {
             ))}
           </div>
           <div className="channel-callout">
-            <strong>Veja o custo real da venda antes de definir o preço.</strong>
-            <span>Taxas percentuais, cobranças fixas e condições de cada canal entram na sua análise.</span>
+            <strong>Taxa de 17,19% e custos de canal na conta.</strong>
+            <span>Veja quanto realmente sobra no caixa antes de publicar seu preço.</span>
           </div>
         </div>
       </section>
@@ -421,18 +319,18 @@ export default function Home() {
               <div className="library-search">Buscar insumo, embalagem ou ingrediente...</div>
               <div className="library-tags"><span>Ingredientes</span><span>Embalagens</span><span>Complementos</span></div>
               <div className="library-items">
-                {['Farinha de trigo', 'Queijo muçarela', 'Leite condensado', 'Copo 500 ml', 'Molho especial', 'Chocolate em pó'].map((item, index) => (
-                  <div key={item}><i>{['FT','QM','LC','CP','ME','CH'][index]}</i><span><strong>{item}</strong><small>Modelo pronto para personalizar</small></span><b>+</b></div>
+                {['Creme de açaí', 'Leite em pó', 'Leite condensado', 'Copo 700 ml', 'Morango', 'Granola'].map((item, index) => (
+                  <div key={item}><i>{['CA','LP','LC','CP','MO','GR'][index]}</i><span><strong>{item}</strong><small>Modelo pronto para personalizar</small></span><b>+</b></div>
                 ))}
               </div>
             </div>
           </div>
           <div className="library-copy">
             <span className="section-kicker">COMECE SEM PERDER HORAS</span>
-            <h2>Insumos pré-cadastrados para facilitar sua configuração.</h2>
-            <p>Em vez de começar com uma tela vazia, você recebe modelos de ingredientes, complementos e embalagens comuns em açaíterias e só precisa adaptar os preços para a sua realidade.</p>
-            <div className="speed-stat"><strong>50</strong><span>insumos para importar e acelerar os primeiros cadastros</span></div>
-            <p className="reassurance"><CheckIcon /> Você mantém liberdade total para editar e criar seus próprios itens.</p>
+            <h2>50 insumos prontos para acelerar seu início.</h2>
+            <p>Importe modelos comuns de açaíterias e adapte apenas os valores da sua região.</p>
+            <div className="speed-stat"><strong>50</strong><span>insumos pré-cadastrados para montar suas fichas mais rápido</span></div>
+            <p className="reassurance"><CheckIcon /> Edite, duplique ou crie seus próprios itens quando quiser.</p>
           </div>
         </div>
       </section>
@@ -441,12 +339,12 @@ export default function Home() {
         <div className="container">
           <div className="section-heading centered light-heading">
             <span className="section-kicker">SIMPLES DE VERDADE</span>
-            <h2>Em três passos você começa<br />a enxergar seus números.</h2>
+            <h2>Em três passos você enxerga<br />a margem real do seu copo.</h2>
           </div>
           <div className="steps-grid">
-            <article><span>1</span><div><small>PRIMEIRO PASSO</small><h3>Cadastre os insumos</h3><p>Informe o que compra, a quantidade da embalagem e o valor pago.</p></div></article>
-            <article><span>2</span><div><small>SEGUNDO PASSO</small><h3>Monte seus produtos</h3><p>Adicione ingredientes, porções, rendimento e embalagem na ficha técnica.</p></div></article>
-            <article><span>3</span><div><small>TERCEIRO PASSO</small><h3>Confira o preço ideal</h3><p>Veja custo, margem, preço recomendado e onde precisa corrigir.</p></div></article>
+            <article><span>1</span><div><small>PASSO 01</small><h3>Cadastre os insumos</h3><p>Informe o valor pago, quantidade e unidade do ingrediente ou embalagem.</p></div></article>
+            <article><span>2</span><div><small>PASSO 02</small><h3>Monte a ficha técnica</h3><p>Defina porções, rendimento e custos extras do produto.</p></div></article>
+            <article><span>3</span><div><small>PASSO 03</small><h3>Defina o preço ideal</h3><p>Veja o preço recomendado para balcão e delivery com margem protegida.</p></div></article>
           </div>
         </div>
       </section>
@@ -454,32 +352,30 @@ export default function Home() {
       <section className="comparison-section section-space">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-kicker">A DIFERENÇA NA PRÁTICA</span>
-            <h2>Continue no achismo ou comece<br /><em>a decidir com clareza.</em></h2>
+            <span className="section-kicker">ANTES VS. DEPOIS</span>
+            <h2>A diferença entre chutar preços e <em>gerir o CMV</em> do seu negócio</h2>
           </div>
           <div className="comparison-grid">
             <article className="without-card">
-              <div className="comparison-title"><span>×</span><div><small>SEM O PRECIFICA MIX</small><strong>Decisão no escuro</strong></div></div>
+              <div className="comparison-title"><span>×</span><div><small>PRECIFICAÇÃO NO CHUTE OU PLANILHA</small><strong>Decisão no escuro</strong></div></div>
               <ul>
-                <li><b>×</b> Copia preço da concorrência</li>
-                <li><b>×</b> Não sabe o custo de cada porção</li>
-                <li><b>×</b> Descobre o prejuízo tarde demais</li>
-                <li><b>×</b> Perde tempo com planilhas confusas</li>
-                <li><b>×</b> Compra sem enxergar o estoque</li>
+                <li><b>❌</b> Soma só o açaí e os complementos e multiplica &ldquo;de cabeça&rdquo;</li>
+                <li><b>❌</b> Fica na dúvida se aguenta dar cupom ou frete grátis no delivery</li>
+                <li><b>❌</b> Fórmulas quebram no celular e demoram horas para atualizar</li>
+                <li><b>❌</b> Fecha o mês faturando alto, mas sem dinheiro para repor estoque</li>
               </ul>
             </article>
             <article className="with-card">
-              <div className="comparison-title"><span>✓</span><div><small>COM O PRECIFICA MIX</small><strong>Decisão com segurança</strong></div></div>
+              <div className="comparison-title"><span>✓</span><div><small>COM O PRECIFICA MIX</small><strong>Decisão com margem</strong></div></div>
               <ul>
-                <li><b>✓</b> Vê o custo real de cada produto</li>
-                <li><b>✓</b> Define sua própria margem</li>
-                <li><b>✓</b> Corrige produtos antes de perder</li>
-                <li><b>✓</b> Organiza fichas técnicas</li>
-                <li><b>✓</b> Controla insumos e estoque</li>
+                <li><b>✅</b> <span><strong>Ficha técnica completa:</strong> calcula cada grama, ml e embalagem automaticamente</span></li>
+                <li><b>✅</b> <span><strong>Simulador de margem real:</strong> mostra quanto sobra líquido antes de criar promoções</span></li>
+                <li><b>✅</b> <span><strong>Atualização em poucos cliques:</strong> mudou o preço do fornecedor, os copos que usam o insumo recalculam na hora</span></li>
+                <li><b>✅</b> <span><strong>Previsibilidade de caixa:</strong> preço de venda calculado para pagar a operação e gerar lucro real</span></li>
               </ul>
             </article>
           </div>
-          <a className="secondary-cta" href="#oferta">QUERO TER MAIS CLAREZA NO MEU NEGÓCIO <span>→</span></a>
+          <a className="secondary-cta" href="#oferta">QUERO DESCOBRIR MEU PREÇO IDEAL <span>→</span></a>
         </div>
       </section>
 
@@ -502,58 +398,49 @@ export default function Home() {
             </figure>
 
             <div className="founders-copy">
-              <span className="section-kicker">QUEM ESTÁ POR TRÁS DO PRECIFICA MIX</span>
-              <h2 id="founders-title">Criado por quem vive a rotina de uma açaíteria <em>todos os dias.</em></h2>
+              <span className="section-kicker">QUEM CRIOU</span>
+              <h2 id="founders-title">Criado por quem vive a <em>rotina real</em> de uma açaíteria e sorveteria</h2>
               <p>
-                O Precifica Mix nasceu dentro de uma sorveteria real, a partir de um problema que
-                muitos donos de negócios de alimentação conhecem: vender, trabalhar muito e ainda
-                não saber exatamente quanto lucra em cada produto.
+                O Precifica Mix nasceu dentro de uma sorveteria real, a partir de um problema que muitos donos de negócios de alimentação conhecem: vender, trabalhar muito e ainda não saber exatamente quanto lucra em cada produto.
               </p>
               <p>
-                De um lado, mais de 8 anos de experiência prática em uma rede de sorveterias, com
-                produção, operação, custos, estoque e precificações feitas manualmente. Do outro, a experiência de um gerente
-                de sorveteria e bacharel em Sistemas de Informação, que transformou essa rotina em
-                uma ferramenta simples de usar.
-              </p>
-              <p>
-                Dessa parceria nasceu o Precifica Mix: uma solução direta para transformar contas
-                manuais em fichas técnicas claras, organizar custos e encontrar um preço de venda
-                mais seguro, mesmo para quem não entende de fórmulas ou sistemas complicados.
+                De um lado, mais de 8 anos de experiência prática em uma rede de sorveterias, com produção, operação, custos, estoque e precificações feitas manualmente. Do outro, a experiência de um gerente de sorveteria e bacharel em Sistemas de Informação, que transformou essa rotina em uma ferramenta simples de usar.
               </p>
               <div className="founders-signature">
                 <span aria-hidden="true">✓</span>
-                <p><strong>Não nasceu apenas da teoria.</strong> Nasceu de problemas que nós mesmos precisávamos resolver.</p>
+                <p><strong>Operação de verdade.</strong> Ferramenta pensada para a rotina de açaíterias, sorveterias e deliverys.</p>
               </div>
             </div>
           </div>
 
-          <div className="real-use-wrap">
-            <div className="real-use-heading">
-              <span className="section-kicker">APLICADO EM OPERAÇÕES REAIS</span>
-              <h3>Do ingrediente ao preço por canal: uma demonstração baseada na operação real.</h3>
+          <div className="testimonials-wrap" aria-labelledby="testimonials-title">
+            <div className="testimonials-heading">
+              <span className="section-kicker">RESULTADOS DE CLIENTES</span>
+              <h3 id="testimonials-title">Quem usa o Precifica Mix no dia a dia.</h3>
+              <p>Relatos de quem ajustou custos, taxas e margens para parar de trabalhar no prejuízo.</p>
             </div>
-            <div className="real-use-grid">
-              <article className="real-use-card">
-                <div className="real-use-icon" aria-hidden="true">🍨</div>
-                <div>
-                  <span>VALIDAÇÃO NA OPERAÇÃO</span>
-                  <h4>Sorvetes Milky · Timóteo/MG</h4>
-                  <p>
-                    A rotina da sorveteria mostrou na prática a importância de reunir ingredientes,
-                    porções, embalagens, adicionais e taxas de cada canal antes de definir o preço.
-                  </p>
+            <div className="testimonials-grid testimonials-two">
+              <article className="testimonial-card">
+                <div className="testimonial-copy">
+                  <span>SORVETERIA E DELIVERY</span>
+                  <blockquote>“Eu não considerava a taxa de 17,19% e outros custos, e estava tendo prejuízo sem saber!”</blockquote>
+                  <p>Maria Martins <small>· Sorveteria Sabor Real</small></p>
                 </div>
+                <a href="/depoimento-maria-precifica-mix.webp" target="_blank" rel="noopener noreferrer" aria-label="Abrir o depoimento completo de Maria Martins em nova aba">
+                  <Image src="/depoimento-maria-precifica-mix.webp" alt="Depoimento completo de Maria Martins sobre o Precifica Mix" width={1254} height={1254} sizes="(max-width: 760px) 90vw, (max-width: 1100px) 44vw, 30vw" />
+                  <span>Ver depoimento completo ↗</span>
+                </a>
               </article>
-              <article className="real-use-card">
-                <div className="real-use-icon" aria-hidden="true">🥣</div>
-                <div>
-                  <span>EXEMPLO DE FICHA TÉCNICA</span>
-                  <h4>Açaí 700 ml personalizado</h4>
-                  <p>
-                    Em copos personalizados, cada adicional e cada embalagem alteram o custo. A ficha
-                    técnica reúne tudo para evitar que o produto mais vendido esconda prejuízo.
-                  </p>
+              <article className="testimonial-card">
+                <div className="testimonial-copy">
+                  <span>LANCHONETE</span>
+                  <blockquote>“O aplicativo é excelente, muito prático.”</blockquote>
+                  <p>Marcos Assis <small>· Lanchonete Ponto do Sabor</small></p>
                 </div>
+                <a href="/depoimento-marcos-precifica-mix.webp" target="_blank" rel="noopener noreferrer" aria-label="Abrir o depoimento completo de Marcos Assis em nova aba">
+                  <Image src="/depoimento-marcos-precifica-mix.webp" alt="Depoimento completo de Marcos Assis sobre o Precifica Mix" width={1254} height={1254} sizes="(max-width: 760px) 90vw, (max-width: 1100px) 44vw, 30vw" />
+                  <span>Ver depoimento completo ↗</span>
+                </a>
               </article>
             </div>
           </div>
@@ -564,8 +451,8 @@ export default function Home() {
         <div className="container audience-grid">
           <div>
             <span className="section-kicker">FEITO PARA AÇAÍTERIAS</span>
-            <h2>Do copo tradicional ao personalizado: enxergue o custo de cada montagem.</h2>
-            <p>Não importa se está começando ou se já vende todos os dias. O importante é considerar cada adicional, embalagem e taxa antes de definir o preço.</p>
+            <h2>Do copo tradicional ao personalizado: cada item na conta.</h2>
+            <p>Calcule copos, combos, adicionais e embalagens com clareza para balcão, retirada e delivery.</p>
           </div>
           <div className="audience-list">
             {audiences.map((audience) => <div key={audience}><CheckIcon />{audience}</div>)}
@@ -576,33 +463,33 @@ export default function Home() {
       <section className="guidance-section section-space" aria-labelledby="guidance-title" data-reveal>
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-kicker">VOCÊ NÃO PRECISA DESCOBRIR TUDO SOZINHO</span>
-            <h2 id="guidance-title">Ferramenta simples, orientação para começar e <em>ajuda quando precisar.</em></h2>
-            <p>Além do acesso ao sistema, você recebe conteúdos e suporte para transformar seus dados em uma precificação mais segura.</p>
+            <span className="section-kicker">COMEÇO GUIADO</span>
+            <h2 id="guidance-title">Simples de usar e com <em>suporte quando precisar.</em></h2>
+            <p>Aulas curtas, orientação inicial e garantia de 7 dias para testar na sua operação.</p>
           </div>
           <div className="guidance-grid">
             <article>
               <span aria-hidden="true">▶</span>
               <h3>Videoaulas passo a passo</h3>
-              <p>Aprenda a cadastrar insumos, montar fichas técnicas e conferir os preços recomendados sem depender de aulas longas.</p>
+              <p>Aprenda a cadastrar insumos, montar fichas e ajustar margens sem enrolação.</p>
             </article>
             <article>
               <span aria-hidden="true">1</span>
               <h3>Acompanhamento inicial</h3>
-              <p>Receba orientações para organizar os primeiros cadastros e começar a utilizar a ferramenta com mais segurança.</p>
+              <p>Receba orientações para organizar os primeiros cadastros e começar a usar a ferramenta com segurança.</p>
             </article>
             <article>
               <span aria-hidden="true">♥</span>
-              <h3>Suporte humanizado</h3>
-              <p>Quando surgir uma dúvida sobre o uso, você fala com uma pessoa de verdade e recebe uma orientação clara.</p>
+              <h3>Suporte no WhatsApp</h3>
+              <p>Travou em algo? Chame no WhatsApp e fale com uma pessoa de verdade, que te ajuda a configurar e a usar.</p>
             </article>
           </div>
           <div className="guarantee-banner">
             <strong>7</strong>
             <div>
               <span>GARANTIA INCONDICIONAL DE 7 DIAS</span>
-              <h3>Conheça o Precifica Mix sem correr risco.</h3>
-              <p>Cadastre seus produtos, faça suas primeiras precificações e confira se a ferramenta funciona para sua operação. Se não fizer sentido, você pode solicitar o reembolso dentro do prazo da garantia.</p>
+              <h3>Quem corre risco hoje é você, continuando sem saber quanto sobra.</h3>
+              <p>Use por 7 dias, cadastre seus copos e confira suas margens. Se não gostar, devolvemos o seu dinheiro, sem perguntas e sem burocracia. Você só tem a ganhar: ou descobre onde está perdendo lucro, ou não paga nada.</p>
             </div>
             <a href="#oferta">QUERO COMEÇAR SEM RISCO <span>→</span></a>
           </div>
@@ -610,66 +497,23 @@ export default function Home() {
       </section>
 
       <section id="oferta" className="offer-section section-space">
-        <div className="container offer-wrap">
-          <div className="offer-copy">
-            <Brand />
-            <span className="section-kicker">OFERTA ESPECIAL · PAGAMENTO ÚNICO</span>
-            <h2>Uma ferramenta pronta para usar, com orientação para começar.</h2>
-            <p>Cadastre seus produtos, simule cenários e encontre o preço certo. O Precifica Mix faz as contas, organiza as informações e ainda oferece ajuda para você dar os primeiros passos.</p>
-            <ul className="offer-benefits">
-              <li><CheckIcon /> Precificação correta por canal</li>
-              <li><CheckIcon /> Simulação de vendas e lucro</li>
-              <li><CheckIcon /> Fichas técnicas completas</li>
-              <li><CheckIcon /> Controle de estoque</li>
-              <li><CheckIcon /> Mais de 50 insumos para importar</li>
-              <li><CheckIcon /> Videoaulas passo a passo</li>
-              <li><CheckIcon /> Acompanhamento inicial</li>
-              <li><CheckIcon /> Suporte humanizado</li>
-            </ul>
+        <div className="container offer-wrap offer-wrap-single">
+          <div className="offer-head">
+            <span className="section-kicker">SUA OFERTA</span>
+            <h2>Escolha o plano ideal para organizar sua precificação hoje</h2>
+            <p>Acesso imediato pelo celular ou computador • Pagamento único (sem mensalidade)</p>
           </div>
-          <div className="offer-card-column">
-            <div className="mobile-offer-headline">
-              <span>OFERTA ESPECIAL · PAGAMENTO ÚNICO</span>
-              <h2>Precifique melhor com ferramenta e orientação.</h2>
-              <p>O sistema faz os cálculos, e você recebe ajuda para começar.</p>
-            </div>
-            <div className="price-card">
-              <div className="limited-badge">OFERTA ESPECIAL</div>
-              <p>De <s>R$ 97,00</s> por apenas:</p>
-              <div className="price"><span>R$</span><strong>27</strong><small>,00</small></div>
-              <div className="discount-callout"><strong>62% DE DESCONTO</strong><span>Economize R$ 60 nesta condição promocional</span></div>
-              <div className="one-time"><span>✓</span><div><strong>Pagamento único e sem assinatura</strong><small>Acesso completo ao Precifica Mix</small></div></div>
-              <div className="offer-inclusions" aria-label="Tudo o que está incluído na oferta">
-                <p>TUDO ISSO ESTÁ INCLUÍDO:</p>
-                <div><span>✓</span><strong>Precificação correta dos produtos</strong></div>
-                <div><span>✓</span><strong>Preço diferente por canal de venda</strong></div>
-                <div><span>✓</span><strong>Simulação de vendas e impacto no lucro</strong></div>
-                <div><span>✓</span><strong>Fichas técnicas e controle de estoque</strong></div>
-                <div><span>✓</span><strong>Mais de 50 insumos para importar</strong></div>
-                <div><span>✓</span><strong>Videoaulas com o passo a passo</strong></div>
-                <div><span>✓</span><strong>Acompanhamento inicial</strong></div>
-                <div><span>✓</span><strong>Suporte humanizado</strong></div>
-              </div>
-              <TrackedCheckoutLink className="buy-button" baseUrl={CHECKOUT_URL}>
-                QUERO ACESSAR AGORA <span>→</span>
-                <small>Pagamento único · acesso imediato · sem mensalidade</small>
-              </TrackedCheckoutLink>
-              <div className="purchase-protection">
-                <div className="secure-purchase"><span>🔒</span><div><strong>COMPRA SEGURA</strong><small>Pagamento protegido pela Hotmart</small></div></div>
-                <div className="guarantee-highlight"><span>7</span><div><strong>7 DIAS DE GARANTIA</strong><small>Teste sem risco ou solicite o reembolso</small></div></div>
-              </div>
-            </div>
-          </div>
+          <OfferPlans checkoutUrl={CHECKOUT_URL} />
         </div>
       </section>
 
       <section id="duvidas" className="faq-section section-space" data-reveal>
         <div className="container faq-wrap">
           <div className="faq-heading">
-            <span className="section-kicker">PERGUNTAS FREQUENTES</span>
-            <h2>Ainda ficou com alguma dúvida?</h2>
-            <p>Veja as respostas mais importantes antes de começar.</p>
-            <a href="https://wa.me/5531983238881?text=Ol%C3%A1%21%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20Precifica%20Mix." target="_blank" rel="noreferrer">FALAR COM O SUPORTE <span>→</span></a>
+            <span className="section-kicker">DÚVIDAS RÁPIDAS</span>
+            <h2>Tudo claro antes de começar.</h2>
+            <p>Respostas diretas sobre a oferta e a garantia.</p>
+            <a href="https://wa.me/5531983238881?text=Ol%C3%A1%21%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20Precifica%20Mix." target="_blank" rel="noreferrer">FALAR NO WHATSAPP <span>→</span></a>
           </div>
           <div className="faq-list">
             {faqs.map((faq) => (
@@ -685,11 +529,11 @@ export default function Home() {
       <section className="final-cta">
         <div className="container final-card">
           <div>
-            <span className="section-kicker">SEU PRÓXIMO PREÇO PODE SER UMA DECISÃO MELHOR</span>
-            <h2>Pare de precificar no achismo.</h2>
-            <p>Organize ingredientes, adicionais, embalagens, fichas técnicas e estoque em uma ferramenta criada para a rotina real de açaíterias.</p>
+            <span className="section-kicker">MARGEM SOB CONTROLE</span>
+            <h2>Pare de perder lucro no preço do açaí.</h2>
+            <p>App completo, videoaulas e suporte no WhatsApp. Teste 7 dias: não gostou, devolvemos.</p>
           </div>
-          <a href="#oferta">QUERO CONHECER O PRECIFICA MIX <span>→</span></a>
+          <a href="#oferta">QUERO MEU ACESSO <span>→</span></a>
         </div>
       </section>
 

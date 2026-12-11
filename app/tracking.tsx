@@ -9,7 +9,8 @@ import {
 
 const TRACKING_STORAGE_KEY = "precifica_mix_sales_tracking";
 const CHECKOUT_DEDUPLICATION_MS = 1_500;
-const OFFER_VALUE = 27;
+const OFFER_VALUE = 47;
+const TIKTOK_PIXEL_ID = "DBBMRA3C77U8I4RIUQ20";
 
 const knownTrackingKeys = new Set([
   "fbclid",
@@ -39,7 +40,61 @@ declare global {
       push?: (...args: unknown[]) => void;
     };
     _fbq?: Window["fbq"];
+    ttq?: TikTokPixelQueue;
+    __precificaTikTokInitialized?: boolean;
   }
+}
+
+type TikTokPixelQueue = Array<unknown> & {
+  methods?: string[];
+  setAndDefer?: (target: TikTokPixelQueue, method: string) => void;
+  load?: (pixelId: string) => void;
+  _i?: Record<string, TikTokPixelQueue & { _u?: string }>;
+  _t?: Record<string, number>;
+  _o?: Record<string, Record<string, unknown>>;
+  page?: () => void;
+  track?: (event: string, properties?: Record<string, unknown>) => void;
+};
+
+function initializeTikTokPixel() {
+  if (window.__precificaTikTokInitialized) return;
+  window.__precificaTikTokInitialized = true;
+
+  // Snippet oficial do TikTok adaptado ao ciclo de vida do React/Next.js.
+  // Não sobrescreve uma instalação que já exista na página.
+  if (!window.ttq) {
+    const ttq = [] as unknown as TikTokPixelQueue;
+    const methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"];
+    ttq.methods = methods;
+    ttq.setAndDefer = (target, method) => {
+      (target as unknown as Record<string, unknown>)[method] = (...args: unknown[]) => {
+        target.push([method, ...args]);
+      };
+    };
+    for (const method of methods) ttq.setAndDefer(ttq, method);
+    window.ttq = ttq;
+  }
+
+  const ttq = window.ttq;
+  if (!ttq) return;
+  // Se o GTM já instalou este pixel, não reinicializar o mesmo ID.
+  if (ttq._i?.[TIKTOK_PIXEL_ID]) return;
+  if (!ttq.load) {
+    ttq.load = (pixelId: string) => {
+      const scriptUrl = "https://analytics.tiktok.com/i18n/pixel/events.js";
+      ttq._i = ttq._i || {};
+      const instance = [] as unknown as TikTokPixelQueue & { _u?: string };
+      for (const method of ttq.methods || []) ttq.setAndDefer?.(instance, method);
+      instance._u = scriptUrl;
+      ttq._i[pixelId] = instance;
+      ttq._t = ttq._t || {};
+      ttq._t[pixelId] = Date.now();
+      ttq._o = ttq._o || {};
+      ttq._o[pixelId] = {};
+      addScript("precifica-tiktok-pixel", `${scriptUrl}?sdkid=${encodeURIComponent(pixelId)}&lib=ttq`);
+    };
+  }
+  ttq.load(TIKTOK_PIXEL_ID);
 }
 
 function sanitizeValue(value: string) {
@@ -157,6 +212,8 @@ function sendPageView() {
   window.__precificaPageViewSent = true;
 
   const tracking = getTrackingParams();
+  window.ttq?.page?.();
+  window.ttq?.track?.("ViewContent", { content_name: "Precifica Mix", content_type: "product", content_id: "precifica_mix", value: OFFER_VALUE, currency: "BRL" });
   pushDataLayerEvent("page_view", {
     page_title: document.title,
     page_location: window.location.href,
@@ -190,17 +247,18 @@ function sendPageView() {
   }
 }
 
-function trackCheckoutStarted(tracking: TrackingParams) {
+function trackCheckoutStarted(tracking: TrackingParams, offerValue: number = OFFER_VALUE) {
   const now = Date.now();
   if (now - (window.__precificaLastCheckoutAt || 0) < CHECKOUT_DEDUPLICATION_MS) {
     return false;
   }
   window.__precificaLastCheckoutAt = now;
+  window.ttq?.track?.("InitiateCheckout", { content_name: "Precifica Mix", content_type: "product", content_id: "precifica_mix", value: offerValue, currency: "BRL" });
 
   pushDataLayerEvent("checkout_iniciado", {
     produto: "precifica_mix",
     content_name: "Precifica Mix",
-    value: OFFER_VALUE,
+    value: offerValue,
     currency: "BRL",
     meta_event_name: "InitiateCheckout",
     ...tracking,
@@ -209,13 +267,13 @@ function trackCheckoutStarted(tracking: TrackingParams) {
   if ((process.env.NEXT_PUBLIC_TRACKING_MODE || "gtm") === "direct") {
     window.gtag?.("event", "checkout_iniciado", {
       produto: "precifica_mix",
-      value: OFFER_VALUE,
+      value: offerValue,
       currency: "BRL",
       ...tracking,
     });
     window.fbq?.("track", "InitiateCheckout", {
       content_name: "Precifica Mix",
-      value: OFFER_VALUE,
+      value: offerValue,
       currency: "BRL",
     });
   }
@@ -276,24 +334,44 @@ export function SalesTrackingProvider() {
   useEffect(() => {
     captureTrackingParams();
 
-    if (!window.__precificaSalesTrackingInitialized) {
-      window.__precificaSalesTrackingInitialized = true;
+    const start = () => {
+      if (!window.__precificaSalesTrackingInitialized) {
+        window.__precificaSalesTrackingInitialized = true;
 
-      const trackingMode = process.env.NEXT_PUBLIC_TRACKING_MODE || "gtm";
-      const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-      const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
-      const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-      const utmifyPixelId = process.env.NEXT_PUBLIC_UTMIFY_PIXEL_ID;
+        const trackingMode = process.env.NEXT_PUBLIC_TRACKING_MODE || "gtm";
+        const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+        const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
+        const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+        const utmifyPixelId = process.env.NEXT_PUBLIC_UTMIFY_PIXEL_ID;
 
-      if (trackingMode === "gtm" && gtmId) initializeGtm(gtmId);
-      if (trackingMode === "direct") {
-        if (ga4Id) initializeGa4(ga4Id);
-        if (metaPixelId) initializeMetaPixel(metaPixelId);
+        if (trackingMode === "gtm" && gtmId) initializeGtm(gtmId);
+        if (trackingMode === "direct") {
+          if (ga4Id) initializeGa4(ga4Id);
+          if (metaPixelId) initializeMetaPixel(metaPixelId);
+        }
+        if (utmifyPixelId) initializeUtmify(utmifyPixelId);
+        initializeTikTokPixel();
       }
-      if (utmifyPixelId) initializeUtmify(utmifyPixelId);
+
+      sendPageView();
+    };
+
+    // Os scripts de rastreamento (GTM, Utmify, TikTok) rodam no momento ocioso do
+    // navegador, no máximo 1,5 s depois do carregamento, para não competir com a
+    // renderização da página no celular. O link do checkout continua levando as UTMs
+    // porque elas são capturadas acima, direto da URL.
+    const idle = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+
+    if (idle.requestIdleCallback) {
+      const handle = idle.requestIdleCallback(start, { timeout: 1500 });
+      return () => idle.cancelIdleCallback?.(handle);
     }
 
-    sendPageView();
+    const timer = window.setTimeout(start, 800);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return null;
@@ -304,11 +382,13 @@ type TrackedCheckoutLinkProps = Omit<
   "href" | "onClick"
 > & {
   baseUrl: string;
+  offerValue?: number;
   children: ReactNode;
 };
 
 export function TrackedCheckoutLink({
   baseUrl,
+  offerValue = OFFER_VALUE,
   children,
   ...props
 }: TrackedCheckoutLinkProps) {
@@ -320,7 +400,7 @@ export function TrackedCheckoutLink({
     // possa ter acrescentado e, depois, garante todos os parâmetros capturados.
     const checkoutUrl = buildCheckoutUrl(event.currentTarget.href || baseUrl, latestTracking);
     if (!checkoutUrl) return;
-    if (!trackCheckoutStarted(latestTracking)) return;
+    if (!trackCheckoutStarted(latestTracking, offerValue)) return;
 
     window.location.assign(checkoutUrl);
   }
